@@ -1,87 +1,178 @@
-
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Business | Official Website</title>
+<meta name="description" content="EARTHZOIM — explore nature, technology, games and useful information.">
+<title>EARTHZOIM | Explore More</title>
 <style>
+:root{--navy:#07152d;--blue:#0b5e91;--cyan:#18c6d5;--green:#8de04e;--ink:#13243a;--muted:#607086;--paper:#f4f8fc;--white:#fff}
 *{box-sizing:border-box;scroll-behavior:smooth}
-body{margin:0;font-family:Arial,sans-serif;color:#222;background:#f8fafc}
-header{background:#101d35;color:white;padding:20px;text-align:center}
-nav{background:#172b4d;padding:14px;text-align:center;position:sticky;top:0}
-nav a{color:white;text-decoration:none;margin:8px;font-size:14px}
-.hero{background:linear-gradient(120deg,#102b50,#087e8b);color:white;text-align:center;padding:85px 20px}
-.hero h1{font-size:36px}
-.btn{display:inline-block;background:#ffbd35;color:#111;padding:13px 24px;border-radius:30px;text-decoration:none;font-weight:bold;margin:10px}
-section{padding:45px 20px;text-align:center}
-h2{color:#087e8b}
-.cards{display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
-.card{background:white;padding:25px;border-radius:14px;width:260px;box-shadow:0 3px 15px #ddd}
-.gallery{font-size:55px;background:#e1f4f4;padding:35px;border-radius:12px}
-.contact{background:#102b50;color:white}
-.contact h2{color:#ffbd35}
-footer{background:#09152a;color:white;text-align:center;padding:20px}
-.whatsapp{position:fixed;bottom:20px;right:18px;background:#25d366;color:white;padding:15px;border-radius:50px;text-decoration:none;font-weight:bold}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6}
+a{color:inherit}
+header{background:linear-gradient(120deg,#06152d,#073d69 65%,#087e83);color:white;padding:16px 5%;display:flex;align-items:center;justify-content:space-between;gap:16px;position:sticky;top:0;z-index:10;box-shadow:0 5px 22px #00152c30}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:24px;font-weight:900;letter-spacing:1px}
+.brand-mark{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#fff,#8de04e);color:#07345a;font-size:22px}
+nav{display:flex;flex-wrap:wrap;gap:17px}
+nav a{text-decoration:none;font-size:14px;font-weight:700;color:#eaf8ff}
+nav a:hover{color:var(--green)}
+.menu{display:none;background:#ffffff18;color:white;border:1px solid #ffffff55;border-radius:9px;padding:8px 12px}
+.hero{padding:70px 5% 60px;background:radial-gradient(circle at 75% 20%,#1689b6 0,#0a426e 30%,#06152d 72%);color:white;overflow:hidden}
+.hero-inner{max-width:1150px;margin:auto;display:grid;grid-template-columns:1.2fr .8fr;gap:35px;align-items:center}
+.eyebrow{color:var(--green);font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:13px}
+.hero h1{font-size:clamp(38px,6vw,66px);line-height:1.05;margin:12px 0}
+.hero h1 span{color:var(--green)}
+.hero p{font-size:18px;color:#d7e9f7;max-width:600px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:25px}
+.btn{display:inline-block;border:0;border-radius:30px;padding:12px 20px;background:var(--green);color:#102238;text-decoration:none;font-weight:800;cursor:pointer}
+.btn.alt{background:transparent;color:white;border:1px solid #ffffff80}
+.profile-wrap{justify-self:center;position:relative}
+.profile{width:min(320px,72vw);aspect-ratio:4/5;object-fit:cover;object-position:center;border-radius:30px;border:5px solid #ffffff35;box-shadow:0 20px 55px #0008}
+.missing-photo{width:min(320px,72vw);aspect-ratio:4/5;border-radius:30px;background:linear-gradient(145deg,#0c9cc1,#0b2447);display:grid;place-items:center;text-align:center;color:white;border:2px dashed #ffffff70;padding:25px}
+section{padding:58px 5%}
+.container{max-width:1150px;margin:auto}
+.section-head{text-align:center;margin-bottom:28px}
+.section-head h2{font-size:clamp(27px,4vw,38px);margin:0 0 8px;color:#075b78}
+.section-head p{margin:0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:white;padding:23px;border-radius:18px;box-shadow:0 8px 28px #173b5b12;border:1px solid #e6eef5}
+.card .ico{font-size:30px}
+.card h3{margin:8px 0;color:#0a5275}
+.card p{color:var(--muted);margin:0}
+.soft{background:#eaf3f8}
+.profile-card{display:grid;grid-template-columns:190px 1fr;gap:25px;align-items:center;background:white;border-radius:20px;padding:22px;box-shadow:0 8px 28px #173b5b12}
+.profile-small{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+input,textarea{font:inherit;border:1px solid #cbd8e3;border-radius:12px;padding:12px;width:100%;background:white}
+.search{max-width:520px;margin:0 auto 22px;display:block}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.gallery-grid img{width:100%;height:230px;object-fit:cover;border-radius:16px;background:#dbe8f0}
+.gamebox{background:white;border-radius:18px;padding:22px;box-shadow:0 8px 28px #173b5b12}
+.game-row{display:flex;gap:8px;justify-content:center;margin:12px 0}
+.cell{width:75px;height:75px;font-size:30px;border:1px solid #b9cedd;border-radius:12px;background:#f5fbff;color:#075b78;cursor:pointer}
+#gameStatus{font-weight:700;text-align:center;min-height:28px}
+.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.quiz-options button{border:1px solid #cbd8e3;background:#f7fbff;padding:12px;border-radius:12px;cursor:pointer}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.contact-links{display:flex;flex-direction:column;gap:12px}
+.contact-links a{padding:14px;border-radius:12px;background:#eaf5fa;text-decoration:none;font-weight:700}
+footer{background:#06152d;color:#d7e9f7;text-align:center;padding:26px 5%}
+footer a{color:var(--green)}
+.small{font-size:13px;color:var(--muted)}
+@media(max-width:760px){header{flex-wrap:wrap}.menu{display:block}nav{display:none;width:100%;flex-direction:column;gap:10px;padding:8px 0}nav.open{display:flex}.hero-inner{grid-template-columns:1fr;text-align:center}.hero p{margin:auto}.actions{justify-content:center}.profile-wrap{grid-row:1}.profile{width:210px;aspect-ratio:1;border-radius:50%}.missing-photo{width:210px;aspect-ratio:1}.grid{grid-template-columns:1fr}.gallery-grid{grid-template-columns:1fr 1fr}.profile-card{grid-template-columns:1fr;text-align:center}.profile-small{max-width:170px;margin:auto}.contact-grid{grid-template-columns:1fr}.quiz-options{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
-
 <header>
-<h2 style="color:white">MY BUSINESS</h2>
-<p>Your Trusted Business Partner</p>
+<a class="brand" href="#home"><span class="brand-mark">🌍</span> EARTHZOIM</a>
+<button class="menu" id="menuBtn" aria-label="Open menu">☰ Menu</button>
+<nav id="nav">
+<a href="#home">Home</a><a href="#about">About</a><a href="#explore">Explore</a><a href="#gallery">Gallery</a><a href="#games">Games</a><a href="#contact">Contact</a>
+</nav>
 </header>
 
-<nav>
-<a href="#home">Home</a>
-<a href="#about">About</a>
-<a href="#services">Services</a>
-<a href="#gallery">Gallery</a>
-<a href="#contact">Contact</a>
-</nav>
-
-<div class="hero" id="home">
-<h1>Welcome To Our Business</h1>
-<p>Quality Service | Best Support | Customer Satisfaction</p>
-<a class="btn" href="#services">Our Services</a>
-<a class="btn" href="#contact">Contact Us</a>
+<main>
+<section class="hero" id="home">
+<div class="hero-inner">
+<div>
+<div class="eyebrow">Discover • Learn • Play</div>
+<h1>Explore a world of <span>possibilities.</span></h1>
+<p>Welcome to EARTHZOIM — one place to explore nature, discover useful knowledge, enjoy simple games and connect with us.</p>
+<div class="actions"><a class="btn" href="#explore">Explore now</a><a class="btn alt" href="#contact">Get in touch</a></div>
 </div>
-
-<section id="about">
-<h2>About Us</h2>
-<p>Welcome to our business. We provide quality services and work hard to make our customers happy.</p>
+<div class="profile-wrap"><img class="profile" src="profile.png" alt="EARTHZOIM profile photo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="missing-photo" style="display:none">Upload your photo to this repository with the filename<br><b>profile.png</b></div></div>
+</div>
 </section>
 
-<section id="services">
-<h2>Our Services</h2>
-<div class="cards">
-<div class="card"><h3>Service 1</h3><p>Professional quality service.</p></div>
-<div class="card"><h3>Service 2</h3><p>Affordable and reliable solutions.</p></div>
-<div class="card"><h3>Service 3</h3><p>Best customer support.</p></div>
+<section id="about">
+<div class="container">
+<div class="section-head"><h2>About EARTHZOIM</h2><p>A personal space to explore, learn and have fun.</p></div>
+<div class="profile-card">
+<img class="profile-small" src="profile.png" alt="Deepak's photo" onerror="this.style.visibility='hidden'">
+<div><h3>Hello, I'm Deepak</h3><p>Welcome to my website! EARTHZOIM brings together interesting topics, useful information and entertainment. Explore the sections, try the games and contact me anytime.</p><p class="small">This website is a growing project. More features and content can be added over time.</p></div>
+</div>
+</div>
+</section>
+
+<section class="soft" id="explore">
+<div class="container">
+<div class="section-head"><h2>Explore & Discover</h2><p>Choose a topic and explore. Use the search to filter these cards.</p></div>
+<input class="search" id="searchBox" type="search" placeholder="Search topics, e.g. nature, space, learning..." aria-label="Search topics">
+<div class="grid" id="topicGrid">
+<article class="card topic"><div class="ico">🌿</div><h3>Nature & Environment</h3><p>Discover plants, wildlife, oceans and simple ways to care for our planet.</p></article>
+<article class="card topic"><div class="ico">🌌</div><h3>Space & Science</h3><p>Explore planets, stars, science facts and the wonders of the universe.</p></article>
+<article class="card topic"><div class="ico">💡</div><h3>Knowledge & Learning</h3><p>Learn something new with interesting facts and useful everyday information.</p></article>
+<article class="card topic"><div class="ico">💻</div><h3>Technology</h3><p>Explore websites, digital tools, computers and new technology.</p></article>
+<article class="card topic"><div class="ico">🎮</div><h3>Games & Fun</h3><p>Play the mini games on this website and challenge yourself.</p></article>
+<article class="card topic"><div class="ico">📷</div><h3>Photo Gallery</h3><p>View the photos featured on the EARTHZOIM website.</p></article>
+</div>
+<p id="noResults" class="small" style="text-align:center;display:none">No matching topics found.</p>
 </div>
 </section>
 
 <section id="gallery">
-<h2>Our Gallery</h2>
-<div class="cards">
-<div class="gallery">📸</div>
-<div class="gallery">🏢</div>
-<div class="gallery">⭐</div>
+<div class="container">
+<div class="section-head"><h2>Gallery</h2><p>EARTHZOIM photo collection.</p></div>
+<div class="gallery-grid"><img src="profile.png" alt="Deepak profile photo" onerror="this.alt='Upload profile.png to show your photo'"><div class="card" style="display:grid;place-items:center;text-align:center"><div><div class="ico">🌍</div><h3>Our Planet</h3><p>Explore and protect Earth.</p></div></div><div class="card" style="display:grid;place-items:center;text-align:center"><div><div class="ico">🚀</div><h3>Keep Exploring</h3><p>Learn something new every day.</p></div></div></div>
 </div>
 </section>
 
-<section id="contact" class="contact">
-<h2>Contact Us</h2>
-<p>We are happy to help you!</p>
-<p>Phone: +91 XXXXXXXXXX</p>
-<a class="btn" href="https://wa.me/91XXXXXXXXXX">WhatsApp Chat</a>
+<section class="soft" id="games">
+<div class="container">
+<div class="section-head"><h2>Play & Enjoy</h2><p>Two simple games you can play right here.</p></div>
+<div class="grid">
+<div class="gamebox"><h3>⭕ Tic-Tac-Toe</h3><p class="small">Play against a friend on the same phone.</p>
+<div class="game-row"><button class="cell" data-cell="0"></button><button class="cell" data-cell="1"></button><button class="cell" data-cell="2"></button></div>
+<div class="game-row"><button class="cell" data-cell="3"></button><button class="cell" data-cell="4"></button><button class="cell" data-cell="5"></button></div>
+<div class="game-row"><button class="cell" data-cell="6"></button><button class="cell" data-cell="7"></button><button class="cell" data-cell="8"></button></div>
+<div id="gameStatus">X's turn</div><div style="text-align:center"><button class="btn" id="resetGame">Restart game</button></div>
+</div>
+<div class="gamebox"><h3>🌍 Earth Quiz</h3><p id="quizQuestion">Which planet do we live on?</p><div class="quiz-options" id="quizOptions"><button data-answer="Earth">Earth</button><button data-answer="Mars">Mars</button><button data-answer="Venus">Venus</button><button data-answer="Jupiter">Jupiter</button></div><p id="quizFeedback" aria-live="polite"></p><button class="btn" id="nextQuestion">Next question</button></div>
+<div class="card"><div class="ico">✨</div><h3>More coming soon</h3><p>More interactive games, quizzes and learning activities can be added to EARTHZOIM.</p></div>
+</div>
+</div>
 </section>
 
-<footer>
-<p>© 2026 My Business. All Rights Reserved.</p>
-</footer>
+<section id="contact">
+<div class="container">
+<div class="section-head"><h2>Contact Deepak</h2><p>Have a question or suggestion? Get in touch.</p></div>
+<div class="contact-grid">
+<div class="card"><h3>Send a message</h3><form id="contactForm"><label>Your name</label><input id="visitorName" required placeholder="Enter your name"><br><br><label>Your message</label><textarea id="visitorMessage" rows="4" required placeholder="Write your message"></textarea><br><br><button class="btn" type="submit">Send by email</button></form><p class="small">This opens your email app with your message ready to send.</p></div>
+<div class="card contact-links"><h3>Contact details</h3><a href="tel:+918755568197">📞 Call: 8755568197</a><a href="https://wa.me/918755568197?text=Hello%20Deepak%2C%20I%20visited%20EARTHZOIM." target="_blank" rel="noopener">🟢 Chat on WhatsApp</a><a href="mailto:deepakjatav9923@gmail.com">✉️ deepakjatav9923@gmail.com</a><p class="small">WhatsApp and phone links work when opened on a compatible device. Email uses your email app.</p></div>
+</div>
+</div>
+</section>
+</main>
 
-<a class="whatsapp" href="https://wa.me/91XXXXXXXXXX">WhatsApp</a>
+<footer><strong>EARTHZOIM</strong><p>Explore • Learn • Play</p><p>© <span id="year"></span> EARTHZOIM. All rights reserved.</p></footer>
 
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+const menuBtn=document.getElementById('menuBtn'),nav=document.getElementById('nav');
+menuBtn.addEventListener('click',()=>nav.classList.toggle('open'));
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+document.getElementById('searchBox').addEventListener('input',e=>{
+ const q=e.target.value.toLowerCase();let shown=0;
+ document.querySelectorAll('.topic').forEach(card=>{const match=card.textContent.toLowerCase().includes(q);card.style.display=match?'':'none';if(match)shown++});
+ document.getElementById('noResults').style.display=shown?'none':'block';
+});
+let board=Array(9).fill(''),turn='X',finished=false;
+const cells=[...document.querySelectorAll('[data-cell]')],status=document.getElementById('gameStatus');
+const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+cells.forEach(cell=>cell.addEventListener('click',()=>{
+ const i=Number(cell.dataset.cell);if(board[i]||finished)return;
+ board[i]=turn;cell.textContent=turn;
+ const win=wins.some(line=>line.every(n=>board[n]===turn));
+ if(win){status.textContent=turn+' wins! 🎉';finished=true}
+ else if(board.every(Boolean)){status.textContent="It's a draw!";finished=true}
+ else{turn=turn==='X'?'O':'X';status.textContent=turn+"'s turn"}
+}));
+document.getElementById('resetGame').addEventListener('click',()=>{board=Array(9).fill('');turn='X';finished=false;cells.forEach(c=>c.textContent='');status.textContent="X's turn"});
+const questions=[{q:'Which planet do we live on?',a:['Earth','Mars','Venus','Jupiter'],correct:'Earth',why:'Earth is our home planet.'},{q:'Which star is closest to Earth?',a:['Sirius','The Sun','Polaris','Vega'],correct:'The Sun',why:'The Sun is the star at the centre of our solar system.'},{q:'Which part of a plant usually absorbs water?',a:['Flower','Leaf','Roots','Fruit'],correct:'Roots',why:'Roots absorb water and minerals from the soil.'}];
+let qi=0,answered=false;
+function showQuestion(){const q=questions[qi];answered=false;document.getElementById('quizQuestion').textContent=q.q;document.getElementById('quizFeedback').textContent='';const box=document.getElementById('quizOptions');box.innerHTML='';q.a.forEach(answer=>{const b=document.createElement('button');b.textContent=answer;b.addEventListener('click',()=>{if(answered)return;answered=true;document.getElementById('quizFeedback').textContent=answer===q.correct?'Correct! 🎉 '+q.why:'Not quite. Correct answer: '+q.correct+'. '+q.why});box.appendChild(b)})}
+document.getElementById('nextQuestion').addEventListener('click',()=>{qi=(qi+1)%questions.length;showQuestion()});showQuestion();
+document.getElementById('contactForm').addEventListener('submit',e=>{e.preventDefault();const name=document.getElementById('visitorName').value.trim(),message=document.getElementById('visitorMessage').value.trim();location.href='mailto:deepakjatav9923@gmail.com?subject='+encodeURIComponent('Message from EARTHZOIM website')+'&body='+encodeURIComponent('Name: '+name+'\n\nMessage: '+message)});
+</script>
 </body>
 </html>
