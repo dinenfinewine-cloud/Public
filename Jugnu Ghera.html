@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Jugnu Ghera</title>
+<meta name="claude:search" content="Jugnu Ghera is a small arcade game in Hinglish. Draw loops with a finger or mouse to catch glowing fireflies on a night sky while keeping bees out of the loop. Bigger catches in one loop score more.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#0b1030;color:#fff;font-family:system-ui,sans-serif}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
+#hud{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:12px 16px;font-weight:700;pointer-events:none;font-variant-numeric:tabular-nums}
+#panel{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;background:#0b1030cc}
+#panel[hidden]{display:none}
+.box{max-width:340px;text-align:center;line-height:1.6}
+h1{color:#ffe566;font-size:2.2rem;margin-bottom:8px}
+button{margin-top:18px;padding:12px 36px;border:0;border-radius:99px;background:#ffe566;color:#1a1a40;font-size:1.1rem;font-weight:700;cursor:pointer}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud"><span id="score">Score 0</span><span id="time">⏱ 60</span><span id="best">Best 0</span></div>
+<div id="panel"><div class="box">
+<h1 id="title">Jugnu Ghera</h1>
+<p id="msg">✨ Ungli ya mouse daba kar jugnuon ke charon taraf <b>ghera</b> banao.<br>
+🔥 Ek ghere mein jitne zyada jugnu, utna bada score.<br>
+🌟 Sunehra jugnu = +4 second.<br>
+🐝 Madhumakkhi ghere mein aayi to nuksaan, aur lakeer chhui to toot jayegi.</p>
+<button id="go">Shuru karo</button>
+</div></div>
+<script>
+const cv=document.getElementById('c'),g=cv.getContext('2d'),$=i=>document.getElementById(i);
+let W,H,best=0,score=0,time=60,on=false,down=false,trail=[],bugs=[],bees=[],pops=[],texts=[],last=0,clock=0,ac;
+try{best=+localStorage.getItem('jugnuBest')||0}catch(e){}
+const stars=Array.from({length:80},()=>[Math.random(),Math.random(),Math.random()*1.5+.3]);
+function size(){const d=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);
+ for(const o of[...bugs,...bees]){o.x=Math.min(o.x,W-10);o.y=Math.min(o.y,H-10)}}
+addEventListener('resize',size);size();
+const rnd=(a,b)=>a+Math.random()*(b-a);
+function make(speed){const a=rnd(0,7);return{x:rnd(30,W-30),y:rnd(70,H-30),vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,p:rnd(0,7)}}
+const bug=()=>Object.assign(make(rnd(25,60)),{gold:Math.random()<.08});
+function beep(f,len=.12,type='sine'){try{ac=ac||new AudioContext();const o=ac.createOscillator(),v=ac.createGain();o.type=type;o.frequency.value=f;v.gain.setValueAtTime(.12,ac.currentTime);v.gain.exponentialRampToValueAtTime(.001,ac.currentTime+len);o.connect(v).connect(ac.destination);o.start();o.stop(ac.currentTime+len)}catch(e){}}
+function say(x,y,t,col){texts.push({x:Math.max(70,Math.min(W-70,x)),y,t,col,life:1.2})}
+function cross(a,b,c,d){const den=(b.x-a.x)*(d.y-c.y)-(b.y-a.y)*(d.x-c.x);if(!den)return null;
+ const t=((c.x-a.x)*(d.y-c.y)-(c.y-a.y)*(d.x-c.x))/den,u=((c.x-a.x)*(b.y-a.y)-(c.y-a.y)*(b.x-a.x))/den;
+ return t>=0&&t<=1&&u>=0&&u<=1?{x:a.x+t*(b.x-a.x),y:a.y+t*(b.y-a.y),t:clock}:null}
+function inside(p,poly){let r=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const a=poly[i],b=poly[j];
+ if((a.y>p.y)!=(b.y>p.y)&&p.x<(b.x-a.x)*(p.y-a.y)/(b.y-a.y)+a.x)r=!r}return r}
+function area(p){let s=0;for(let i=0,j=p.length-1;i<p.length;j=i++)s+=p[j].x*p[i].y-p[i].x*p[j].y;return Math.abs(s/2)}
+function close(poly){
+ const caught=bugs.filter(b=>inside(b,poly)),stung=bees.filter(b=>inside(b,poly)).length;
+ const cx=poly.reduce((s,p)=>s+p.x,0)/poly.length,cy=poly.reduce((s,p)=>s+p.y,0)/poly.length;
+ pops.push({poly,life:.5,col:stung?'255,80,80':'255,229,102'});
+ if(stung){score=Math.max(0,score-30);time-=3;say(cx,cy,'Aiyo! Madhumakkhi! −30, −3s','#ff7b7b');beep(110,.3,'sawtooth');return}
+ if(!caught.length)return;
+ const pts=10*caught.length**2,gold=caught.filter(b=>b.gold).length;
+ score+=pts;time+=gold*4;
+ const word=caught.length>=6?'Gazab! ':caught.length>=4?'Kamaal! ':caught.length>=2?'Wah! ':'';
+ say(cx,cy,word+'+'+pts+(gold?'  +'+gold*4+'s':''),'#ffe566');
+ caught.forEach((b,i)=>{setTimeout(()=>beep(520+i*110),i*60);Object.assign(b,bug())});
+}
+function add(p){
+ const prev=trail[trail.length-1];
+ if(prev){if(Math.hypot(p.x-prev.x,p.y-prev.y)<5)return;
+  for(let i=trail.length-3;i>=0;i--){const x=cross(prev,p,trail[i],trail[i+1]);
+   if(x){const poly=[x,...trail.slice(i+1)];if(area(poly)>500){close(poly);trail=[x,p];return}break}}}
+ trail.push(p);
+}
+const pos=e=>({x:e.clientX,y:e.clientY,t:clock});
+cv.onpointerdown=e=>{if(!on)return;down=true;cv.setPointerCapture(e.pointerId);trail=[pos(e)]};
+cv.onpointermove=e=>{if(on&&down)add(pos(e))};
+cv.onpointerup=cv.onpointercancel=()=>{down=false;trail=[]};
+function start(){score=0;time=60;on=true;down=false;trail=[];pops=[];texts=[];
+ bugs=Array.from({length:14},bug);bees=Array.from({length:2},()=>make(70));
+ bees.forEach(b=>{b.y=rnd(70,H*.3)});$('panel').hidden=true;beep(660)}
+$('go').onclick=start;
+function end(){on=false;down=false;trail=[];const rec=score>best;if(rec){best=score;try{localStorage.setItem('jugnuBest',best)}catch(e){}}
+ $('title').textContent=rec?'Naya record! 🏆':'Samay khatam!';
+ $('msg').textContent='Aapka score: '+score+' · Best: '+best;
+ $('go').textContent='Phir se khelo';$('panel').hidden=false;$('go').disabled=true;setTimeout(()=>$('go').disabled=false,700)}
+function move(o,dt,wob){o.p+=dt*3;o.x+=(o.vx+Math.cos(o.p)*wob)*dt;o.y+=(o.vy+Math.sin(o.p*1.3)*wob)*dt;
+ if(o.x<14||o.x>W-14){o.vx*=-1;o.x=Math.max(14,Math.min(W-14,o.x))}
+ if(o.y<50||o.y>H-14){o.vy*=-1;o.y=Math.max(50,Math.min(H-14,o.y))}}
+function segDist(p,a,b){const dx=b.x-a.x,dy=b.y-a.y,t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.y-a.y)*dy)/(dx*dx+dy*dy||1)));return Math.hypot(p.x-a.x-t*dx,p.y-a.y-t*dy)}
+function frame(ms){
+ const dt=Math.min(.05,(ms-last)/1000||0);last=ms;clock+=dt;
+ if(!bugs.length){bugs=Array.from({length:14},bug)}
+ bugs.forEach(b=>move(b,dt,20));bees.forEach(b=>move(b,dt,60));
+ if(on){time-=dt;
+  if(bees.length<Math.min(6,2+Math.floor(score/250)))bees.push(Object.assign(make(80),{y:55}));
+  trail=trail.filter(p=>clock-p.t<1.6);
+  if(bees.some(b=>trail.some((p,i)=>i&&segDist(b,trail[i-1],p)<10))){trail=[];down=false;beep(150,.15,'square');say(W/2,80,'Lakeer toot gayi!','#ff7b7b')}
+  if(time<=0){time=0;end()}}
+ g.fillStyle='#0b1030';g.fillRect(0,0,W,H);
+ g.fillStyle='#ffffff55';for(const[x,y,r]of stars)g.fillRect(x*W,y*H,r,r);
+ for(const b of bugs){const col=b.gold?'255,170,40':'200,255,110',r=(b.gold?18:13)+Math.sin(b.p*2)*3;
+  const gr=g.createRadialGradient(b.x,b.y,0,b.x,b.y,r);gr.addColorStop(0,`rgba(${col},1)`);gr.addColorStop(1,`rgba(${col},0)`);
+  g.fillStyle=gr;g.beginPath();g.arc(b.x,b.y,r,0,7);g.fill()}
+ g.font='24px system-ui';g.textAlign='center';g.textBaseline='middle';g.fillStyle='#fff';
+ bees.forEach(b=>g.fillText('🐝',b.x,b.y));
+ g.lineCap='round';g.lineWidth=4;
+ for(let i=1;i<trail.length;i++){g.strokeStyle=`rgba(140,220,255,${Math.max(0,1-(clock-trail[i].t)/1.6)})`;g.beginPath();g.moveTo(trail[i-1].x,trail[i-1].y);g.lineTo(trail[i].x,trail[i].y);g.stroke()}
+ pops=pops.filter(p=>(p.life-=dt)>0);
+ for(const p of pops){g.fillStyle=`rgba(${p.col},${p.life*.7})`;g.beginPath();p.poly.forEach((q,i)=>i?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y));g.fill()}
+ texts=texts.filter(t=>(t.life-=dt)>0);g.font='bold 18px system-ui';
+ for(const t of texts){g.globalAlpha=Math.min(1,t.life);g.fillStyle=t.col;g.fillText(t.t,t.x,t.y-(1.2-t.life)*30)}g.globalAlpha=1;
+ $('score').textContent='Score '+score;$('time').textContent='⏱ '+Math.ceil(time);$('best').textContent='Best '+best;
+ requestAnimationFrame(frame)}
+bees=[];requestAnimationFrame(frame);
+function boot(d){if(d&&d.on){start();score=d.score;time=d.time}}
+window.claude?.hot?.snapshot(()=>({on,score,time}));
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+</script>
+</body>
+</html>
