@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KYNIAL Arcade – 10 Free Games</title>
+<style>
+:root{--bg:#08111f;--panel:#111f33;--card:#172941;--accent:#53e0b5;--text:#f4f7fb;--muted:#a9b8ca}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#08111f,#10233b);color:var(--text);font-family:system-ui,Arial,sans-serif}
+header{text-align:center;padding:28px 16px 18px}h1{margin:0;color:var(--accent);font-size:clamp(2rem,7vw,3.4rem);letter-spacing:2px}header p{color:var(--muted);margin:8px 0}
+main{max-width:1000px;margin:auto;padding:12px 16px 40px}.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.game-card{background:var(--card);border:1px solid #29415d;border-radius:15px;padding:16px;text-align:left;color:var(--text);cursor:pointer;min-height:112px}
+.game-card:hover,.game-card:focus{border-color:var(--accent);outline:2px solid #53e0b533}.emoji{font-size:28px;display:block}.game-card strong{display:block;margin-top:7px}.game-card small{color:var(--muted)}
+#play{display:none;margin-top:20px;background:var(--panel);border:1px solid #29415d;border-radius:18px;padding:18px;min-height:240px}
+#play h2{margin:0 0 12px;color:var(--accent)}button,.action{background:var(--accent);color:#062017;border:0;border-radius:10px;padding:11px 15px;font-weight:750;cursor:pointer;margin:4px}
+.secondary{background:#29415d;color:white}.arena{margin:12px auto;max-width:520px;min-height:180px;background:#091626;border:1px solid #29415d;border-radius:14px;padding:14px;text-align:center}
+.status{color:var(--muted);min-height:26px;margin:10px}.board{display:grid;gap:7px;justify-content:center;margin:12px auto}.tic{grid-template-columns:repeat(3,76px)}.tic button{height:70px;font-size:28px;margin:0}.memory{grid-template-columns:repeat(4,58px)}.memory button{height:58px;font-size:22px;margin:0}.big{font-size:38px;font-weight:800}.field{padding:10px;border-radius:9px;border:1px solid #52708f;background:#fff;color:#111;width:min(190px,70%);font-size:17px}
+canvas{max-width:100%;background:#07101b;border-radius:10px;touch-action:none}.hint{font-size:13px;color:var(--muted)}footer{text-align:center;color:var(--muted);padding:18px;font-size:13px}
+</style>
+</head>
+<body>
+<header><h1>KYNIAL</h1><p>🎮 10 छोटे और मज़ेदार ब्राउज़र गेम — मोबाइल पर खेलें</p></header>
+<main>
+<section class="games" id="games"></section>
+<section id="play"><button class="secondary" onclick="showHome()">← सभी गेम</button><h2 id="gameTitle"></h2><div id="gameArea"></div></section>
+</main><footer>KYNIAL Arcade • अपने बनाए हुए मिनी गेम</footer>
+<script>
+const list=[
+['⭕','Tic Tac Toe','दो खिलाड़ियों का गेम'],['🐍','Snake','साँप को चलाओ'],['🎯','Tap Target','लक्ष्य पर टैप करो'],['🧠','Memory Match','जोड़ी मिलाओ'],['⚡','Reaction Test','तेज़ी जाँचो'],['🔢','Number Guess','नंबर पहचानो'],['✊','Rock Paper Scissors','कंप्यूटर से खेलो'],['❓','Quick Quiz','सवालों के जवाब दो'],['🪂','Dodge Blocks','ब्लॉक से बचो'],['🍎','Catch the Fruit','फल पकड़ो']];
+const games=document.getElementById('games');
+list.forEach((g,i)=>{let b=document.createElement('button');b.className='game-card';b.innerHTML=`<span class="emoji">${g[0]}</span><strong>${i+1}. ${g[1]}</strong><small>${g[2]}</small>`;b.onclick=()=>start(i);games.appendChild(b)});
+const area=document.getElementById('gameArea'),panel=document.getElementById('play');let cleanup=null;
+function showHome(){if(cleanup)cleanup();cleanup=null;panel.style.display='none';games.style.display='grid'}
+function start(i){if(cleanup)cleanup();cleanup=null;games.style.display='none';panel.style.display='block';document.getElementById('gameTitle').textContent=list[i][1];area.innerHTML='';[tic,snake,tap,memory,reaction,guess,rps,quiz,dodge,catchFruit][i]()}
+function status(t){let d=document.createElement('div');d.className='status';d.textContent=t;area.appendChild(d);return d}
+function btn(t,fn,cls=''){let b=document.createElement('button');b.textContent=t;if(cls)b.className=cls;b.onclick=fn;return b}
+function tic(){let turn='X',cells=Array(9).fill(''),s=status('X की बारी');let board=document.createElement('div');board.className='board tic';area.append(board);let wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];function reset(){turn='X';cells.fill('');s.textContent='X की बारी';[...board.children].forEach(x=>x.textContent='')}for(let n=0;n<9;n++){let b=btn('',()=>{if(cells[n]||s.textContent.includes('जीत')||s.textContent.includes('Draw'))return;cells[n]=turn;b.textContent=turn;let w=wins.find(a=>a.every(k=>cells[k]===turn));if(w)s.textContent=turn+' जीत गया! 🎉';else if(cells.every(Boolean))s.textContent='Draw!';else{turn=turn==='X'?'O':'X';s.textContent=turn+' की बारी'}});board.append(b)}area.append(btn('फिर से खेलें',reset))}
+function snake(){area.innerHTML='<p class="hint">तीर बटन दबाकर साँप चलाएँ।</p>';let c=document.createElement('canvas');c.width=300;c.height=300;area.append(c);let ctx=c.getContext('2d'),s=status('स्कोर: 0');let snake=[[5,5]],food=[9,8],dir=[1,0],score=0,alive=true;function draw(){ctx.fillStyle='#07101b';ctx.fillRect(0,0,300,300);ctx.fillStyle='#53e0b5';snake.forEach(([x,y])=>ctx.fillRect(x*15,y*15,14,14));ctx.fillStyle='#ffbd59';ctx.fillRect(food[0]*15,food[1]*15,14,14)}let timer=setInterval(()=>{if(!alive)return;let h=[snake[0][0]+dir[0],snake[0][1]+dir[1]];if(h[0]<0||h[1]<0||h[0]>=20||h[1]>=20||snake.some(p=>p[0]===h[0]&&p[1]===h[1])){alive=false;s.textContent='गेम खत्म! स्कोर: '+score;return}snake.unshift(h);if(h[0]===food[0]&&h[1]===food[1]){score++;s.textContent='स्कोर: '+score;food=[Math.floor(Math.random()*20),Math.floor(Math.random()*20)]}else snake.pop();draw()},130);['⬆️','⬅️','⬇️','➡️'].forEach((v,i)=>area.append(btn(v,()=>{let d=[[0,-1],[-1,0],[0,1],[1,0]][i];if(d[0]!==-dir[0]||d[1]!==-dir[1])dir=d})));draw();cleanup=()=>clearInterval(timer)}
+function tap(){let count=0,time=15,live=true;let s=status('समय: 15 सेकंड | स्कोर: 0'),b=btn('यहाँ टैप करो!',()=>{if(live){count++;b.textContent='शाबाश! +1';s.textContent='समय: '+time+' | स्कोर: '+count}});b.style.fontSize='22px';area.append(b);let timer=setInterval(()=>{time--;s.textContent='समय: '+time+' | स्कोर: '+count;if(time<=0){live=false;clearInterval(timer);s.textContent='समय खत्म! आपका स्कोर: '+count;b.disabled=true}},1000);cleanup=()=>clearInterval(timer)}
+function memory(){let vals=['🍎','🚀','🐱','⚽','🍎','🚀','🐱','⚽'].sort(()=>Math.random()-.5),open=[],matched=new Set(),moves=0,s=status('जोड़ी मिलाएँ। चालें: 0'),board=document.createElement('div');board.className='board memory';area.append(board);vals.forEach((v,i)=>{let b=btn('?',()=>{if(open.length===2||matched.has(i)||open.some(x=>x.i===i))return;b.textContent=v;open.push({i,v,b});if(open.length===2){moves++;s.textContent='चालें: '+moves;if(open[0].v===open[1].v){open.forEach(x=>matched.add(x.i));open=[];if(matched.size===8)s.textContent='जीत गए! कुल चालें: '+moves}else{let pair=open;setTimeout(()=>{pair.forEach(x=>x.b.textContent='?');open=[]},650)}}});board.append(b)})}
+function reaction(){let s=status('Start दबाएँ, हरा होने पर टैप करें।'),b=btn('Start',()=>{b.disabled=true;s.textContent='रुको...';let delay=1000+Math.random()*2500;let t=setTimeout(()=>{let at=performance.now();b.disabled=false;b.textContent='अब टैप!';s.textContent='हरा!';b.onclick=()=>{s.textContent='आपका समय: '+Math.round(performance.now()-at)+' ms';b.onclick=()=>reaction();b.textContent='फिर खेलें'}},delay);cleanup=()=>clearTimeout(t)});area.append(b)}
+function guess(){let n=Math.floor(Math.random()*20)+1,tries=0;let s=status('1 से 20 के बीच नंबर सोचें।');let input=document.createElement('input');input.className='field';input.type='number';input.min=1;input.max=20;input.placeholder='नंबर लिखें';area.append(input,btn('जाँचें',()=>{let v=Number(input.value);if(!v)return;tries++;s.textContent=v===n?'सही जवाब! 🎉 कोशिशें: '+tries:(v<n?'और बड़ा नंबर':'और छोटा नंबर')+' — कोशिशें: '+tries}))}
+function rps(){let s=status('अपना चुनाव करें।');['✊ पत्थर','✋ कागज़','✌️ कैंची'].forEach((v,i)=>area.append(btn(v,()=>{let c=Math.floor(Math.random()*3),names=['पत्थर','कागज़','कैंची'];let result=i===c?'बराबर!':(i-c+3)%3===1?'आप जीते! 🎉':'कंप्यूटर जीता!';s.textContent='आप: '+names[i]+' | कंप्यूटर: '+names[c]+' — '+result}))}
+function quiz(){let qs=[['भारत की राजधानी क्या है?',['दिल्ली','मुंबई','जयपुर'],0],['2 + 5 कितना है?',['6','7','8'],1],['सप्ताह में कितने दिन होते हैं?',['5','6','7'],2],['लाल और पीला मिलाने पर कौन-सा रंग बनता है?',['हरा','नारंगी','नीला'],1]];let k=0,score=0,s=status('');function show(){if(k===qs.length){area.innerHTML='क्विज़ पूरा! स्कोर: '+score+'/'+qs.length;area.append(btn('फिर खेलें',quiz));return}let q=qs[k];area.innerHTML=`<p>सवाल ${k+1}/${qs.length}: ${q[0]}</p>`;q[1].forEach((v,i)=>area.append(btn(v,()=>{if(i===q[2])score++;k++;show()})))}show()}
+function dodge(){arcadeCanvas(false)}
+function catchFruit(){arcadeCanvas(true)}
+function arcadeCanvas(catchMode){area.innerHTML='<p class="hint">खिलाड़ी को बाएँ-दाएँ ले जाने के लिए नीचे के बटन दबाएँ।</p>';let c=document.createElement('canvas');c.width=300;c.height=300;area.append(c);let ctx=c.getContext('2d'),player=130,items=[],score=0,over=false,s=status('स्कोर: 0');let timer=setInterval(()=>{if(over)return;items.push({x:Math.random()*280,y:0});items.forEach(o=>o.y+=4);items=items.filter(o=>o.y<310);for(let o of items){if(o.y>260&&o.y<292&&Math.abs(o.x-player)<25){if(catchMode){score++;o.y=400}else{over=true;s.textContent='टक्कर! स्कोर: '+score}}else if(catchMode&&o.y>295){}}s.textContent='स्कोर: '+score;ctx.fillStyle='#07101b';ctx.fillRect(0,0,300,300);ctx.fillStyle='#53e0b5';ctx.fillRect(player,270,40,18);ctx.fillStyle=catchMode?'#ffbd59':'#ff637d';items.forEach(o=>ctx.fillRect(o.x,o.y,18,18))},45);area.append(btn('⬅️',()=>player=Math.max(0,player-22)),btn('➡️',()=>player=Math.min(260,player+22)));cleanup=()=>clearInterval(timer)}
+</script>
+</body></html>
