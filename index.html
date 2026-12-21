@@ -172,7 +172,7 @@ const questions=[{q:'Which planet do we live on?',a:['Earth','Mars','Venus','Jup
 let qi=0,answered=false;
 function showQuestion(){const q=questions[qi];answered=false;document.getElementById('quizQuestion').textContent=q.q;document.getElementById('quizFeedback').textContent='';const box=document.getElementById('quizOptions');box.innerHTML='';q.a.forEach(answer=>{const b=document.createElement('button');b.textContent=answer;b.addEventListener('click',()=>{if(answered)return;answered=true;document.getElementById('quizFeedback').textContent=answer===q.correct?'Correct! 🎉 '+q.why:'Not quite. Correct answer: '+q.correct+'. '+q.why});box.appendChild(b)})}
 document.getElementById('nextQuestion').addEventListener('click',()=>{qi=(qi+1)%questions.length;showQuestion()});showQuestion();
-document.getElementById('contactForm').addEventListener('submit',e=>{e.preventDefault();const name=document.getElementById('visitorName').value.trim(),message=document.getElementById('visitorMessage').value.trim();location.href='mailto:deepakjatav9923@gmail.com?subject='+encodeURIComponent('Message from EARTHZOIM website')+'&body='+encodeURIComponent('Name: '+name+'\n\nMessage: '+message)});
 </script>
+ 
 </body>
 </html>
